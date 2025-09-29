@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐉 Planilha Mestre - Phandelver</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🐉 Mina Perdida de Phandelver</h1>
+            <p>Planilha Completa do Mestre - D&D 5e</p>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-primary" data-action="quickAddSession">
+                <span>📅</span> Nova Sessão
+            </button>
+            <button class="btn btn-success" data-action="quickAddPlayer">
+                <span>👥</span> Novo Jogador
+            </button>
+            <button class="btn btn-warning" data-action="quickAddNPC">
+                <span>🎭</span> Novo NPC
+            </button>
+            <button class="btn btn-primary" data-action="exportData">
+                <span>📤</span> Exportar
+            </button>
+            <button class="btn btn-success" data-action="importData">
+                <span>📥</span> Importar
+            </button>
+            <button class="btn btn-primary" data-action="exportXlsx">
+                <span>📄</span> Exportar .xlsx
+            </button>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-action="openTab" data-target="dashboard">
+                <span>📊</span> Painel
+            </button>
+            <button class="tab-btn" data-action="openTab" data-target="sessoes">
+                <span>📅</span> Sessões
+            </button>
+            <button class="tab-btn" data-action="openTab" data-target="jogadores">
+                <span>👥</span> Jogadores
+            </button>
+            <button class="tab-btn" data-action="openTab" data-target="npcs">
+                <span>🎭</span> NPCs
+            </button>
+            <button class="tab-btn" data-action="openTab" data-target="encontros">
+                <span>⚔️</span> Encontros
+            </button>
+            <button class="tab-btn" data-action="openTab" data-target="locais">
+                <span>🏘️</span> Locais
+            </button>
+            <button class="tab-btn" data-action="openTab" data-target="tesouros">
+                <span>💰</span> Tesouros
+            </button>
+            <button class="tab-btn" data-action="openTab" data-target="missoes">
+                <span>🎯</span> Missões
+            </button>
+        </div>
+
+        <!-- Painel -->
+        <div id="dashboard" class="tab-content active">
+            <div class="tab-header">
+                <h2 class="tab-title">📊 Painel</h2>
+                <div class="tab-actions">
+                    <button class="section-btn section-btn-primary" data-action="quickAddSession">
+                        <span>➕</span> Nova Sessão
+                    </button>
+                    <button class="section-btn section-btn-success" data-action="quickAddPlayer">
+                        <span>➕</span> Novo Jogador
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-3">
+                <div class="card">
+                    <h3>📈 Progresso da Aventura</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 20%"></div>
+                    </div>
+                    <p id="progressText">20% Completado</p>
+                </div>
+
+                <div class="card">
+                    <h3>🎯 Missões Ativas</h3>
+                    <div id="missionStats">Carregando...</div>
+                </div>
+
+                <div class="card">
+                    <h3>👥 Status do Grupo</h3>
+                    <div id="playerStats">Carregando...</div>
+                </div>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="card">
+                    <h3>📝 Anotações Rápidas</h3>
+                    <textarea class="notes-area" id="quickNotes" placeholder="Anote ideias, observações, twists..."></textarea>
+                </div>
+
+                <div class="card">
+                    <h3>🔔 Ações Rápidas</h3>
+                    <div class="quick-action" onclick="planilha.quickAddSession()">
+                        <strong>📅 Agendar Nova Sessão</strong>
+                        <p>Adicionar nova sessão à campanha</p>
+                    </div>
+                    <div class="quick-action" onclick="planilha.quickAddPlayer()">
+                        <strong>👥 Adicionar Novo Jogador</strong>
+                        <p>Registrar novo personagem no grupo</p>
+                    </div>
+                    <div class="quick-action" onclick="planilha.quickAddNPC()">
+                        <strong>🎭 Criar Novo NPC</strong>
+                        <p>Adicionar personagem importante</p>
+                    </div>
+                    <div class="quick-action" onclick="planilha.quickAddMission()">
+                        <strong>🎯 Nova Missão</strong>
+                        <p>Criar novo objetivo para o grupo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aba Sessões -->
+        <div id="sessoes" class="tab-content">
+            <div class="tab-header">
+                <h2 class="tab-title">📅 Controle de Sessões</h2>
+                <div class="tab-actions">
+                    <button class="section-btn section-btn-primary" data-action="addSessao">
+                        <span>➕</span> Nova Sessão
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <table id="sessionsTable">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Sessão</th>
+                            <th>Título</th>
+                            <th>Local</th>
+                            <th>XP</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Dados serão preenchidos via JavaScript -->
+                    </tbody>
+                </table>
+                <div id="sessoesEmptyState" class="empty-state" style="display: none;">
+                    <h3>📅 Nenhuma sessão agendada</h3>
+                    <p>Clique em "Nova Sessão" para começar a planejar suas sessões!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aba Jogadores -->
+        <div id="jogadores" class="tab-content">
+            <div class="tab-header">
+                <h2 class="tab-title">👥 Personagens dos Jogadores</h2>
+                <div class="tab-actions">
+                    <button class="section-btn section-btn-success" data-action="addJogador">
+                        <span>➕</span> Novo Jogador
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <table id="playersTable">
+                    <thead>
+                        <tr>
+                            <th>Personagem</th>
+                            <th>Jogador</th>
+                            <th>Nível</th>
+                            <th>Classe</th>
+                            <th>Raça</th>
+                            <th>PV/CA</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <div id="jogadoresEmptyState" class="empty-state" style="display: none;">
+                    <h3>👥 Nenhum jogador registrado</h3>
+                    <p>Adicione os personagens dos seus jogadores para começar!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aba NPCs -->
+        <div id="npcs" class="tab-content">
+            <div class="tab-header">
+                <h2 class="tab-title">🎭 NPCs Importantes</h2>
+                <div class="tab-actions">
+                    <button class="section-btn section-btn-primary" data-action="addNPC">
+                        <span>➕</span> Novo NPC
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <table id="npcsTable">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Localização</th>
+                            <th>Importância</th>
+                            <th>Missão</th>
+                            <th>Alinhamento</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <div id="npcsEmptyState" class="empty-state" style="display: none;">
+                    <h3>🎭 Nenhum NPC criado</h3>
+                    <p>Crie NPCs importantes para sua campanha!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aba Encontros -->
+        <div id="encontros" class="tab-content">
+            <div class="tab-header">
+                <h2 class="tab-title">⚔️ Encontros e Combates</h2>
+                <div class="tab-actions">
+                    <button class="section-btn section-btn-primary" data-action="addEncontro">
+                        <span>➕</span> Novo Encontro
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <table id="encontrosTable">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Local</th>
+                            <th>Inimigos</th>
+                            <th>Dificuldade</th>
+                            <th>XP</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <div id="encontrosEmptyState" class="empty-state" style="display: none;">
+                    <h3>⚔️ Nenhum encontro planejado</h3>
+                    <p>Planeje encontros e combates para suas sessões!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aba Missões -->
+        <div id="missoes" class="tab-content">
+            <div class="tab-header">
+                <h2 class="tab-title">🎯 Missões e Objetivos</h2>
+                <div class="tab-actions">
+                    <button class="section-btn section-btn-primary" data-action="addMissao">
+                        <span>➕</span> Nova Missão
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <table id="missoesTable">
+                    <thead>
+                        <tr>
+                            <th>Missão</th>
+                            <th>Cliente</th>
+                            <th>Objetivo</th>
+                            <th>Recompensa</th>
+                            <th>Urgência</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <div id="missoesEmptyState" class="empty-state" style="display: none;">
+                    <h3>🎯 Nenhuma missão criada</h3>
+                    <p>Crie missões e objetivos para seus jogadores!</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="save-indicator" id="saveIndicator">
+        <span>✅</span> Dados Salvos!
+    </div>
+
+    <input type="file" id="importFile" style="display: none" accept=".json">
+
+    <!-- Modal simples para selecionar quais abas exportar -->
+    <div id="sheetSelectModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <h3>Selecionar abas para exportar</h3>
+            <div class="modal-body">
+                <label><input type="checkbox" data-sheet="sessoes" checked> Sessões</label><br>
+                <label><input type="checkbox" data-sheet="jogadores" checked> Jogadores</label><br>
+                <label><input type="checkbox" data-sheet="npcs" checked> NPCs</label><br>
+                <label><input type="checkbox" data-sheet="encontros" checked> Encontros</label><br>
+                <label><input type="checkbox" data-sheet="missoes" checked> Missões</label><br>
+            </div>
+            <div class="modal-actions">
+                <button class="btn" id="cancelExportSheets">Cancelar</button>
+                <button class="btn btn-primary" id="confirmExportSheets">Exportar .xlsx</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/PlanilhaDND.js"></script>
+    <script src="js/app.js"></script>
+    <!-- SheetJS (XLSX) via CDN -->
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+</body>
+</html>
